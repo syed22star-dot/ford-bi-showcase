@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Ford Intelligence | Independent Power BI Static Report Showcase</title>
-  <meta name="description" content="Independent 8-page lossless 4K aggregate static snapshot showcase from immutable deliverable Ford_Command_Center_Frozen_20261128.pbix (row-level pages 01 and 06 withheld), built by Syed Tahir Ahamed R (Data Scientist)." />
+  <title>Ford Intelligence | Independent Power BI Showcase (10 Redacted Pages + Model &amp; DAX)</title>
+  <meta name="description" content="Independent 10-page Power BI static showcase (Pages 01 &amp; 06 row-level tables redacted) plus Semantic Data Model View and 4 key DAX measures from immutable Ford_Command_Center_Frozen_20261128.pbix, by Syed Tahir Ahamed R." />
   <link rel="stylesheet" href="./styles.css" />
 </head>
 <body>
@@ -22,7 +22,7 @@
           <text x="32" y="40" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-weight="800" font-size="25" letter-spacing="1" fill="#FFFFFF">FI</text>
         </svg>
         <div>
-          <div class="brand-kicker">INDEPENDENT BI DELIVERABLE · STATIC 4K ARCHIVE</div>
+          <div class="brand-kicker">INDEPENDENT BI DELIVERABLE · STATIC 4K + MODEL &amp; DAX</div>
           <h1 class="brand-title">Ford Intelligence — Power BI Static Report Showcase</h1>
         </div>
       </div>
@@ -38,15 +38,15 @@
     <section class="disclosure-banner" aria-label="Power BI Independence Disclosure">
       <div class="disclosure-dot"></div>
       <div>
-        <strong>Static High-Resolution Showcase (Not an Interactive Power BI Service Report):</strong>
-        This portal renders static 4K lossless PNG captures with zoom, pan, fullscreen, and page navigation — it does <em>not</em> connect to live Power BI Service slicers or semantic-model queries. Free anonymous Power BI <em>Publish to web</em> requires an organization Microsoft Entra tenant with admin clearance and exposes underlying semantic-model tables publicly. For public-release compliance, individual scraped listing-row pages (<strong>Page 01 Command Center</strong> &amp; <strong>Page 06 Holdout Listing Review</strong>) are excluded here while all <strong>8 aggregated 4K captures</strong> (<code>Pages 02–05, 07–10</code>) are preserved directly from immutable local deliverable <code>Ford_Command_Center_Frozen_20261128.pbix</code>.
+        <strong>Static 4K Showcase (Not Live Power BI Service) · All 10 Pages + Semantic Model &amp; DAX:</strong>
+        Displays all <strong>10 report pages</strong> exported from immutable <code>Ford_Command_Center_Frozen_20261128.pbix</code> alongside the <strong>14-table Semantic Data Model diagram</strong> and <strong>4 verbatim TMDL DAX measures</strong> (not live Power BI Service cross-filtering slicers). For public compliance on source dataset <strong>Aditya Desai — &ldquo;100,000 UK Used Car Data set&rdquo; (Kaggle)</strong>, individual row tables and point plots on <strong>Page 01</strong> and <strong>Page 06</strong> are irreversibly pixelated &amp; redacted inside the PNG files.
       </div>
     </section>
 
     <section class="viewer-shell">
       <aside class="sidebar" aria-label="Report Page Selector">
         <div class="sidebar-header">
-          <span>8 Cleared Report Pages</span>
+          <span>10 Pages + Model &amp; DAX</span>
           <span class="badge">Lossless 4K PNG</span>
         </div>
         <div id="page-list" class="page-list" role="tablist"></div>
@@ -73,10 +73,10 @@
         <article class="report-meta" id="report-meta">
           <div class="meta-top">
             <div>
-              <span class="page-tag" id="meta-tag">Report Page 02 (1 of 8)</span>
-              <h2 id="meta-title" class="meta-title">Executive Overview</h2>
+              <span class="page-tag" id="meta-tag">Report Page 01 (1 of 12)</span>
+              <h2 id="meta-title" class="meta-title">Ford Command Center (Public Redacted Edition)</h2>
             </div>
-            <div class="meta-specs" id="meta-specs">3842 × 2161 · Lossless PNG</div>
+            <div class="meta-specs" id="meta-specs">3840 × 4600 · Lossless PNG</div>
           </div>
           <p id="meta-objective" class="meta-text"></p>
           <p id="meta-visuals" class="meta-subtext"></p>
@@ -88,7 +88,27 @@
           <img id="stage-img" class="stage-img" alt="Selected Power BI report page" draggable="false" />
         </div>
 
+        <div id="stage-insight" class="stage-insight" role="note" aria-label="Page key insight">
+          What you should learn: Loading insight caption…
+        </div>
+
         <div class="thumb-strip" id="thumb-strip" aria-label="Thumbnail gallery"></div>
+
+        <section class="architecture-panel" id="model-dax-section" aria-label="Semantic Data Model and Key DAX Measures">
+          <div class="arch-header">
+            <div>
+              <span class="page-tag">Inspectable Data Model &amp; DAX Logic</span>
+              <h2 class="arch-title">Semantic Model Architecture (14 Tables · 20 Relationships) &amp; Core DAX Measures</h2>
+              <p class="arch-sub">Extracted verbatim from <code>FordMarketIntelligence.SemanticModel/definition/*.tmdl</code> so reviewers can audit star-schema separation and DAX filter context directly.</p>
+            </div>
+            <div class="arch-actions">
+              <button id="jump-model-btn" class="btn btn-outline" type="button">View 4K Model Diagram</button>
+              <button id="jump-dax-btn" class="btn btn-primary" type="button">View 4K DAX Sheet</button>
+            </div>
+          </div>
+          <div id="model-summary-grid" class="model-summary-grid"></div>
+          <div id="dax-cards-grid" class="dax-cards-grid"></div>
+        </section>
       </section>
     </section>
   </main>
@@ -96,7 +116,7 @@
   <div id="fullscreen-modal" class="fullscreen-modal hidden" role="dialog" aria-modal="true" aria-label="Fullscreen Power BI Report Viewer">
     <div class="modal-toolbar">
       <div class="modal-title-wrap">
-        <strong id="modal-title">Page 02</strong>
+        <strong id="modal-title">01. Ford Command Center</strong>
         <span id="modal-specs" class="modal-specs"></span>
       </div>
       <div class="zoom-group">
@@ -114,11 +134,12 @@
     <div id="modal-viewport" class="modal-viewport">
       <img id="modal-img" class="modal-img" alt="Fullscreen Power BI snapshot" draggable="false" />
     </div>
+    <div id="modal-insight" class="modal-insight"></div>
   </div>
 
   <footer class="footer">
     <div class="container footer-inner">
-      <span>Ford Intelligence · Independent Static Power BI Showcase · Not affiliated with Ford Motor Company.</span>
+      <span>Ford Intelligence · Independent Static Power BI Showcase · Source: Aditya Desai (&ldquo;100,000 UK Used Car Data set&rdquo;, Kaggle) · Not affiliated with Ford Motor Company.</span>
       <span>Prepared &amp; Built by <strong>Syed Tahir Ahamed R</strong> · Data Scientist</span>
     </div>
   </footer>
