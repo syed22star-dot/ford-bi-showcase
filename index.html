@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Ford Intelligence | Independent Power BI Showcase (10 Redacted Pages + Model &amp; DAX)</title>
-  <meta name="description" content="Independent 10-page Power BI static showcase (Pages 01 &amp; 06 row-level tables redacted) plus Semantic Data Model View and 4 key DAX measures from immutable Ford_Command_Center_Frozen_20261128.pbix, by Syed Tahir Ahamed R." />
+  <title>Ford Intelligence | Live Interactive Power BI Report + Static 4K &amp; DAX Showcase</title>
+  <meta name="description" content="Live interactive 10-page Ford Power BI report (Public Synthetic Demo Edition, 1,800 demo listings &amp; 369 demo holdout rows) plus 4K static fallback, Semantic Data Model View, and 4 key DAX measures by Syed Tahir Ahamed R." />
   <link rel="stylesheet" href="./styles.css" />
 </head>
 <body>
@@ -22,12 +22,13 @@
           <text x="32" y="40" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-weight="800" font-size="25" letter-spacing="1" fill="#FFFFFF">FI</text>
         </svg>
         <div>
-          <div class="brand-kicker">INDEPENDENT BI DELIVERABLE · STATIC 4K + MODEL &amp; DAX</div>
-          <h1 class="brand-title">Ford Intelligence — Power BI Static Report Showcase</h1>
+          <div class="brand-kicker">LIVE INTERACTIVE POWER BI · SYNTHETIC DEMO EDITION + 4K STATIC FALLBACK</div>
+          <h1 class="brand-title">Ford Intelligence — Interactive Power BI Report</h1>
         </div>
       </div>
       <div class="header-actions">
         <span class="author-pill" id="author-pill">Prepared &amp; Built by Syed Tahir Ahamed R · Data Scientist</span>
+        <a class="btn btn-primary" href="https://app.powerbi.com/view?r=eyJrIjoiZDZkYjA1ODAtZTk0Yy00MmQzLTkwYWEtY2I4YmZmNzliNTZjIiwidCI6ImQ1ZmVkNzZjLTU2MGMtNDY5MS04Y2NlLWFiZjk5OTM1ODA2OCJ9" target="_blank" rel="noopener noreferrer">Open in Power BI ↗</a>
         <a class="btn btn-outline" href="https://ford-intelligence-sigma.vercel.app" target="_blank" rel="noopener noreferrer">Main Web App &amp; 3D Showroom ↗</a>
         <button class="btn btn-outline" id="theme-toggle" type="button" aria-label="Toggle color theme">Theme</button>
       </div>
@@ -35,11 +36,51 @@
   </header>
 
   <main class="container main-content">
-    <section class="disclosure-banner" aria-label="Power BI Independence Disclosure">
+    <section class="disclosure-banner" aria-label="Live Power BI Governance and Trial Disclosure">
       <div class="disclosure-dot"></div>
       <div>
-        <strong>Static 4K Showcase (Not Live Power BI Service) · All 10 Pages + Semantic Model &amp; DAX:</strong>
-        Displays all <strong>10 report pages</strong> exported from immutable <code>Ford_Command_Center_Frozen_20261128.pbix</code> alongside the <strong>14-table Semantic Data Model diagram</strong> and <strong>4 verbatim TMDL DAX measures</strong> (not live Power BI Service cross-filtering slicers). For public compliance on source dataset <strong>Aditya Desai — &ldquo;100,000 UK Used Car Data set&rdquo; (Kaggle)</strong>, individual row tables and point plots on <strong>Page 01</strong> and <strong>Page 06</strong> are irreversibly pixelated &amp; redacted inside the PNG files.
+        <strong>Live Interactive Power BI Report (Public Synthetic Demo · 60-Day Trial, ₹0):</strong>
+        The interactive dashboard below runs natively on Microsoft Power BI Service with working slicers, cross-filtering, tooltips, and all 10 report pages. Row-level visuals use <strong>explicitly labeled Synthetic Demonstration Records</strong> (<code>1,800</code> demo listings &amp; <code>369</code> demo holdout rows) sourced cleanly alongside preserved historical research KPIs (<code>17,811</code> cleaned rows, <code>0.9430</code> Holdout R², <code>817.82</code> MAE from <strong>Aditya Desai — &ldquo;100,000 UK Used Car Data set&rdquo;, Kaggle</strong>). Powered by an active <strong>60-day Power BI trial</strong> (<code>59 days left</code>, no payment method / no auto-renewal); if the trial expires without a paid license, use the <strong>Static 4K Fallback &amp; Model/DAX Inspector</strong> directly below.
+      </div>
+    </section>
+
+    <section class="live-pbi-panel" id="live-pbi-section" aria-label="Live Interactive Microsoft Power BI Report">
+      <div class="live-pbi-header">
+        <div>
+          <span class="page-tag">Primary Interactive Experience · Native Microsoft Power BI</span>
+          <h2 class="live-pbi-title">Ford Market Intelligence — Live 10-Page Interactive Report</h2>
+          <p class="live-pbi-sub">Interact directly with slicers, dynamic filters, cross-filtering bars, tooltips, and page navigation below (no Microsoft sign-in required).</p>
+        </div>
+        <div class="live-pbi-actions">
+          <button id="live-fullscreen-btn" class="btn btn-primary" type="button">Fullscreen Interactive</button>
+          <a id="direct-pbi-link" class="btn btn-accent" href="https://app.powerbi.com/view?r=eyJrIjoiZDZkYjA1ODAtZTk0Yy00MmQzLTkwYWEtY2I4YmZmNzliNTZjIiwidCI6ImQ1ZmVkNzZjLTU2MGMtNDY5MS04Y2NlLWFiZjk5OTM1ODA2OCJ9" target="_blank" rel="noopener noreferrer">Direct Power BI Link ↗</a>
+          <button id="jump-static-btn" class="btn btn-outline" type="button">Static 4K Fallback ↓</button>
+        </div>
+      </div>
+
+      <div id="live-pbi-frame-wrap" class="live-pbi-frame-wrap">
+        <iframe
+          id="pbi-live-iframe"
+          class="live-pbi-iframe"
+          title="Ford_Public_Safe_Interactive"
+          src="https://app.powerbi.com/view?r=eyJrIjoiZDZkYjA1ODAtZTk0Yy00MmQzLTkwYWEtY2I4YmZmNzliNTZjIiwidCI6ImQ1ZmVkNzZjLTU2MGMtNDY5MS04Y2NlLWFiZjk5OTM1ODA2OCJ9"
+          frameborder="0"
+          allowfullscreen="true"
+          loading="eager"
+        ></iframe>
+      </div>
+
+      <div id="pbi-fallback-notice" class="live-pbi-fallback-note">
+        <span>Having trouble loading the live Microsoft Power BI iframe (or viewing after the 60-day trial period)?</span>
+        <button id="fallback-switch-btn" class="btn btn-outline" type="button">Open Static 4K Fallback Viewer ↓</button>
+      </div>
+    </section>
+
+    <section class="secondary-header-bar" id="static-fallback-section" aria-label="Secondary Static 4K Showcase and Model Inspector">
+      <div>
+        <span class="page-tag">Secondary Resource &amp; Permanent Static Fallback</span>
+        <h2 class="secondary-title">10 Redacted 4K Report Pages · Semantic Data Model &amp; Verbatim DAX Inspector</h2>
+        <p class="secondary-sub">Permanent ₹0 static archive (Pages 01 &amp; 06 row-level tables redacted) preserved from immutable <code>Ford_Command_Center_Frozen_20261128.pbix</code>.</p>
       </div>
     </section>
 

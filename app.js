@@ -317,6 +317,28 @@
     else if (e.key === "Escape" && modalOpen) setModal(false);
   });
 
+  const liveFrameWrap = document.getElementById("live-pbi-frame-wrap");
+  const liveFullscreenBtn = document.getElementById("live-fullscreen-btn");
+  const jumpStaticBtn = document.getElementById("jump-static-btn");
+  const fallbackSwitchBtn = document.getElementById("fallback-switch-btn");
+  const staticSection = document.getElementById("static-fallback-section");
+
+  if (liveFullscreenBtn && liveFrameWrap) {
+    liveFullscreenBtn.addEventListener("click", () => {
+      if (liveFrameWrap.requestFullscreen) {
+        liveFrameWrap.requestFullscreen().catch(() => {});
+      }
+    });
+  }
+
+  function scrollToStaticFallback() {
+    if (staticSection) {
+      staticSection.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  }
+  if (jumpStaticBtn) jumpStaticBtn.addEventListener("click", scrollToStaticFallback);
+  if (fallbackSwitchBtn) fallbackSwitchBtn.addEventListener("click", scrollToStaticFallback);
+
   bindPan(stageViewport);
   bindPan(modalViewport);
   renderModelAndDaxExplorer();
