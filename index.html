@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ford Intelligence | Independent Power BI Static Report Showcase</title>
+  <meta name="description" content="Independent 8-page lossless 4K aggregate static snapshot showcase from immutable deliverable Ford_Command_Center_Frozen_20261128.pbix (row-level pages 01 and 06 withheld), built by Syed Tahir Ahamed R (Data Scientist)." />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand-cluster">
+        <svg class="brand-oval" viewBox="0 0 64 64" role="img" aria-label="Ford Intelligence Neutral Telemetry Emblem">
+          <defs>
+            <linearGradient id="fi-bg" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#0B2135" />
+              <stop offset="100%" stop-color="#087E8B" />
+            </linearGradient>
+          </defs>
+          <rect x="4" y="4" width="56" height="56" rx="14" fill="url(#fi-bg)" stroke="#DBE3EC" stroke-width="2" />
+          <text x="32" y="40" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-weight="800" font-size="25" letter-spacing="1" fill="#FFFFFF">FI</text>
+        </svg>
+        <div>
+          <div class="brand-kicker">INDEPENDENT BI DELIVERABLE · STATIC 4K ARCHIVE</div>
+          <h1 class="brand-title">Ford Intelligence — Power BI Static Report Showcase</h1>
+        </div>
+      </div>
+      <div class="header-actions">
+        <span class="author-pill" id="author-pill">Prepared &amp; Built by Syed Tahir Ahamed R · Data Scientist</span>
+        <a class="btn btn-outline" href="https://ford-intelligence-sigma.vercel.app" target="_blank" rel="noopener noreferrer">Main Web App &amp; 3D Showroom ↗</a>
+        <button class="btn btn-outline" id="theme-toggle" type="button" aria-label="Toggle color theme">Theme</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    <section class="disclosure-banner" aria-label="Power BI Independence Disclosure">
+      <div class="disclosure-dot"></div>
+      <div>
+        <strong>Static High-Resolution Showcase (Not an Interactive Power BI Service Report):</strong>
+        This portal renders static 4K lossless PNG captures with zoom, pan, fullscreen, and page navigation — it does <em>not</em> connect to live Power BI Service slicers or semantic-model queries. Free anonymous Power BI <em>Publish to web</em> requires an organization Microsoft Entra tenant with admin clearance and exposes underlying semantic-model tables publicly. For public-release compliance, individual scraped listing-row pages (<strong>Page 01 Command Center</strong> &amp; <strong>Page 06 Holdout Listing Review</strong>) are excluded here while all <strong>8 aggregated 4K captures</strong> (<code>Pages 02–05, 07–10</code>) are preserved directly from immutable local deliverable <code>Ford_Command_Center_Frozen_20261128.pbix</code>.
+      </div>
+    </section>
+
+    <section class="viewer-shell">
+      <aside class="sidebar" aria-label="Report Page Selector">
+        <div class="sidebar-header">
+          <span>8 Cleared Report Pages</span>
+          <span class="badge">Lossless 4K PNG</span>
+        </div>
+        <div id="page-list" class="page-list" role="tablist"></div>
+      </aside>
+
+      <section class="stage-column">
+        <div class="stage-toolbar">
+          <div class="nav-group">
+            <button id="prev-btn" class="btn btn-outline" type="button" title="Previous page (Left Arrow)">← Prev</button>
+            <select id="page-select" class="page-select" aria-label="Select Power BI report page"></select>
+            <button id="next-btn" class="btn btn-outline" type="button" title="Next page (Right Arrow)">Next →</button>
+          </div>
+          <div class="zoom-group">
+            <button id="zoom-out-btn" class="btn btn-outline" type="button" title="Zoom out (-)">−</button>
+            <span id="zoom-label" class="zoom-label">Fit</span>
+            <button id="zoom-in-btn" class="btn btn-outline" type="button" title="Zoom in (+)">+</button>
+            <button id="fit-btn" class="btn btn-outline" type="button" title="Fit to screen (0)">Fit</button>
+            <button id="native-btn" class="btn btn-outline" type="button" title="Original 1:1 native pixels">1:1</button>
+            <button id="fullscreen-btn" class="btn btn-primary" type="button">Fullscreen</button>
+            <a id="download-btn" class="btn btn-accent" href="#" download>Download PNG</a>
+          </div>
+        </div>
+
+        <article class="report-meta" id="report-meta">
+          <div class="meta-top">
+            <div>
+              <span class="page-tag" id="meta-tag">Report Page 02 (1 of 8)</span>
+              <h2 id="meta-title" class="meta-title">Executive Overview</h2>
+            </div>
+            <div class="meta-specs" id="meta-specs">3842 × 2161 · Lossless PNG</div>
+          </div>
+          <p id="meta-objective" class="meta-text"></p>
+          <p id="meta-visuals" class="meta-subtext"></p>
+          <div id="meta-sha" class="meta-hash"></div>
+        </article>
+
+        <div class="canvas-viewport" id="canvas-viewport" tabindex="0" aria-label="Power BI report canvas stage">
+          <div id="canvas-loading" class="canvas-loading">Loading lossless Power BI snapshot…</div>
+          <img id="stage-img" class="stage-img" alt="Selected Power BI report page" draggable="false" />
+        </div>
+
+        <div class="thumb-strip" id="thumb-strip" aria-label="Thumbnail gallery"></div>
+      </section>
+    </section>
+  </main>
+
+  <div id="fullscreen-modal" class="fullscreen-modal hidden" role="dialog" aria-modal="true" aria-label="Fullscreen Power BI Report Viewer">
+    <div class="modal-toolbar">
+      <div class="modal-title-wrap">
+        <strong id="modal-title">Page 02</strong>
+        <span id="modal-specs" class="modal-specs"></span>
+      </div>
+      <div class="zoom-group">
+        <button id="modal-prev" class="btn btn-outline-dark" type="button">← Prev</button>
+        <button id="modal-next" class="btn btn-outline-dark" type="button">Next →</button>
+        <button id="modal-zoom-out" class="btn btn-outline-dark" type="button">−</button>
+        <span id="modal-zoom-label" class="zoom-label-dark">Fit</span>
+        <button id="modal-zoom-in" class="btn btn-outline-dark" type="button">+</button>
+        <button id="modal-fit" class="btn btn-outline-dark" type="button">Fit</button>
+        <button id="modal-native" class="btn btn-outline-dark" type="button">1:1</button>
+        <a id="modal-download" class="btn btn-accent" href="#" download>Download PNG</a>
+        <button id="modal-close" class="btn btn-primary" type="button">Close (Esc)</button>
+      </div>
+    </div>
+    <div id="modal-viewport" class="modal-viewport">
+      <img id="modal-img" class="modal-img" alt="Fullscreen Power BI snapshot" draggable="false" />
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span>Ford Intelligence · Independent Static Power BI Showcase · Not affiliated with Ford Motor Company.</span>
+      <span>Prepared &amp; Built by <strong>Syed Tahir Ahamed R</strong> · Data Scientist</span>
+    </div>
+  </footer>
+
+  <script src="./pages.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
